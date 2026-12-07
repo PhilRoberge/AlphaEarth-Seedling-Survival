@@ -1,0 +1,6 @@
+<!-- Paste into a Squarespace Code block (full-width section). The iframe grows to fit the page. -->
+<iframe id="seedlings-frame" src="https://philroberge.github.io/AlphaEarth-Seedling-Survival/" title="Predicting planted seedling survival after the Rim Fire with AlphaEarth" style="display:block;width:100%;height:5600px;border:0;" loading="eager"></iframe>
+<script>(function(){var ORIGIN="https://philroberge.github.io";var frame=document.getElementById("seedlings-frame");
+window.addEventListener("message",function(e){if(e.origin!==ORIGIN||!e.data||!frame)return;
+if(e.data.type==="seedlings:height")frame.style.height=e.data.height+"px";
+if(e.data.type==="seedlings:scroll"){var top=frame.getBoundingClientRect().top+window.pageYOffset+e.data.top-90;window.scrollTo({top:top,behavior:"smooth"});}});})();</script>

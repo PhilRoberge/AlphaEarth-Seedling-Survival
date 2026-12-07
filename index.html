@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting planted seedling survival after the Rim Fire with AlphaEarth</title>
+<meta name="description" content="Google's AlphaEarth Foundations satellite embeddings ranked which planted conifer seedlings survived after California's 2013 Rim Fire better than terrain alone: held-out AUC 0.678 versus 0.580 across 135 planting sites and 626,835 seedlings. AGU26 poster GC23I-0795.">
+<meta property="og:title" content="Predicting planted seedling survival after the Rim Fire with Google's AlphaEarth Foundations embeddings">
+<meta property="og:description" content="Satellite embeddings ranked which planted conifer seedlings survived better than terrain alone (held-out AUC 0.678 vs 0.580). AGU26 poster GC23I-0795, Tuesday 8 December.">
+<meta property="og:image" content="https://philroberge.github.io/AlphaEarth-Seedling-Survival/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="#top" aria-label="Back to top">Rim Fire <span>Seedlings</span></a>
+    <nav aria-label="Sections">
+      <a href="#maps">Maps</a>
+      <a href="#problem">The problem</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#poster">AGU poster</a>
+      <a href="#team">Team</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-head">
+        <div class="hero-title">
+          <p class="kicker">AGU26 poster GC23I-0795 · Tuesday 8 December</p>
+          <h1>Predicting planted seedling survival after the Rim Fire with <span class="g-word" aria-label="Google’s"><i class="gb">G</i><i class="gr">o</i><i class="gy">o</i><i class="gb">g</i><i class="gg">l</i><i class="gr">e</i>’s</span> <span class="accent">AlphaEarth</span> Foundations embeddings</h1>
+          <p class="authors"><a href="#team">Philippe Roberge and Robert B. Jackson</a><span>Stanford University</span></p>
+        </div>
+        <div class="hero-intro">
+          <p class="standfirst">After megafires, foresters replant millions of conifer seedlings, and in many places most of them die within a few years. We asked whether Google’s AlphaEarth Foundations satellite embeddings, 64 numbers describing every 10&nbsp;m of land, can tell where each species of planted seedling will survive.</p>
+          <div class="tally">
+            <div class="tally-row win">
+              <span class="tally-num" data-final="0.678">0.678</span>
+              <span class="tally-label">held-out AUC for planted seedling survival with <b>AlphaEarth embeddings</b></span>
+            </div>
+            <div class="tally-row">
+              <span class="tally-num" data-final="0.580">0.580</span>
+              <span class="tally-label">with terrain alone, on the same held-out 2&nbsp;km blocks</span>
+            </div>
+            <div class="tally-row small">
+              <span class="tally-num">626,835</span>
+              <span class="tally-label">conifer seedlings planted at 135 Rim Fire sites, fiscal years 2017–2025</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPLORER -->
+      <div class="maps" id="maps">
+        <div class="explorer">
+          <div class="explorer-main">
+            <div class="map-bar">
+              <div class="sp-toggle" role="group" aria-label="Species">
+                <button type="button" class="on" data-sp="PILA" aria-pressed="true"><i style="background:#4285F4"></i>Sugar pine</button>
+                <button type="button" data-sp="PSME" aria-pressed="false"><i style="background:#34A853"></i>Douglas-fir</button>
+                <button type="button" data-sp="PIPO" aria-pressed="false"><i style="background:#FBBC04"></i>Ponderosa pine</button>
+                <button type="button" data-sp="CADE" aria-pressed="false"><i style="background:#EA4335"></i>Incense cedar</button>
+              </div>
+              <p class="map-note"><b>Predicted survival at year 3, 200&nbsp;m grid.</b> Drag the divider to compare with what AlphaEarth sees; point at any square for all four species.</p>
+            </div>
+            <div class="swipe" id="swipe">
+              <img src="assets/img/map-PCA.webp" alt="AlphaEarth embedding field of the Rim Fire in 2017: principal components 1 to 3 of the 64 dimensions shown as red, green and blue." class="swipe-under" width="1600" height="1181">
+              <img src="assets/img/map-PILA.webp" alt="Predicted year-3 survival of planted sugar pine seedlings across the Rim Fire." class="swipe-over" id="sp-map" width="1600" height="1181">
+              <span class="swipe-tag left" id="tag-left">Predicted survival: Sugar pine</span>
+              <span class="swipe-tag right">AlphaEarth embedding field, 2017</span>
+              <div class="swipe-line" id="swipe-line" aria-hidden="true"><span></span><em class="swipe-hint">Drag to compare</em></div>
+              <input type="range" id="swipe-range" min="0" max="100" value="62" aria-label="Divider between the survival map and the AlphaEarth embedding map">
+              <div class="tip" id="tip" hidden></div>
+              <span class="hover-box" id="hover-box" hidden></span>
+            </div>
+            <div class="legends">
+              <div class="legend">
+                <span class="legend-title">Predicted seedling survival</span>
+                <span class="ramp" id="ramp" aria-hidden="true"></span>
+                <span class="ramp-ticks"><span>0%</span><span>50%</span><span>100%</span></span>
+              </div>
+              <div class="legend">
+                <span class="legend-title">AlphaEarth embedding field</span>
+                <span class="pca-note">Principal components 1–3 of 64 dimensions as red, green, blue</span>
+              </div>
+              <p class="legend-note">Uncolored terrain inside the outline is outside model applicability (53% of the grid).</p>
+            </div>
+          </div>
+
+          <aside class="cell-panel" aria-live="polite">
+            <p class="cell-where" id="cell-where">Point at the map</p>
+            <p class="cell-big" id="cell-big">Which species survives best here?</p>
+            <div class="sp-bars" id="sp-bars">
+              <div class="sp-bar" data-sp="PILA"><span class="n">Sugar pine</span><span class="t"><span class="f" style="background:#4285F4"></span></span><span class="v">–</span></div>
+              <div class="sp-bar" data-sp="PSME"><span class="n">Douglas-fir</span><span class="t"><span class="f" style="background:#34A853"></span></span><span class="v">–</span></div>
+              <div class="sp-bar" data-sp="PIPO"><span class="n">Ponderosa pine</span><span class="t"><span class="f" style="background:#FBBC04"></span></span><span class="v">–</span></div>
+              <div class="sp-bar" data-sp="CADE"><span class="n">Incense cedar</span><span class="t"><span class="f" style="background:#EA4335"></span></span><span class="v">–</span></div>
+            </div>
+            <p class="cell-note">Predicted probability that a planted seedling is alive three years after planting, from AlphaEarth embeddings plus species and time since planting.</p>
+            <div class="numbers">
+              <h3>Held-out AUC by species</h3>
+              <dl class="stat-list">
+                <div><dt>0.684</dt><dd>Douglas-fir</dd></div>
+                <div><dt>0.679</dt><dd>Sugar pine</dd></div>
+                <div><dt>0.660</dt><dd>Incense cedar</dd></div>
+                <div><dt>0.617</dt><dd>Ponderosa pine</dd></div>
+              </dl>
+              <p class="fine">AUC measures how well survival is ranked; 0.50 is chance. Ridge models scored on held-out 2&nbsp;km blocks.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="band" id="problem">
+    <div class="wrap">
+      <h2>Replanting after megafires is expensive, and most seedlings can die</h2>
+      <div class="stats">
+        <p><strong>104,000 ha</strong> burned by the 2013 Rim Fire in the Sierra Nevada, California.</p>
+        <p><strong>27%</strong> median seedling survival across 382 Forest Service survival exams.</p>
+        <p><strong>12%</strong> of exams found no surviving seedlings at all.</p>
+        <p><strong>26%</strong> of sugar pine exams, and 21% of Douglas-fir exams, found none alive.</p>
+      </div>
+      <div class="prose two-col">
+        <p>Fires in western forests now burn so large and so hot that many burned areas cannot reseed themselves. The Forest Service replants them by hand, choosing a species mix for each site from experience, field visits and coarse terrain maps.</p>
+        <p>Survival exams then reveal, years later, which seedlings lived. If satellite data could rank sites and species before planting, crews could put each species where it is most likely to survive, and plan extra planting where survival will be low.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="band dark" id="how">
+    <div class="wrap">
+      <h2>How AlphaEarth sees the Rim Fire</h2>
+      <p class="lede">AlphaEarth Foundations, from Google DeepMind and Google Earth Engine, compresses a year of satellite observations into 64 numbers for every 10&nbsp;m pixel on land. We used those numbers as inputs for planted seedling survival.</p>
+      <ol class="pipeline">
+        <li>
+          <div class="pipe-img"><img src="assets/img/globe.webp" alt="Outline globe with the Rim Fire marked in California." width="800" height="800"></div>
+          <h3>One place on Earth</h3>
+          <p>The 2013 Rim Fire, California.</p>
+        </li>
+        <li>
+          <div class="pipe-img"><img src="assets/img/map-PCA.webp" alt="The Rim Fire embedding field in false color." width="1600" height="1181" class="pipe-map"></div>
+          <h3>The embedding field, 2017</h3>
+          <p>Principal components 1–3 of the 64 dimensions, shown as red, green and blue. They explain 54% of the variance.</p>
+        </li>
+        <li>
+          <div class="pipe-img"><img src="assets/img/stack.webp" alt="A stack of 64 colored layers, one per embedding dimension." width="460" height="1221" class="pipe-stack"></div>
+          <h3>64 numbers per pixel</h3>
+          <p>Every 10&nbsp;m pixel carries 64 dimensions of information, bands A00–A63.</p>
+        </li>
+        <li>
+          <div class="pipe-img"><img src="assets/img/sphere.webp" alt="A point on a unit sphere representing one 64-dimensional embedding vector." width="760" height="736"></div>
+          <h3>One point on a 64-D sphere</h3>
+          <p>The 64 numbers form one unit vector; similar places sit close together.</p>
+        </li>
+      </ol>
+      <p class="credit">Steps 3–4 adapted from Brown and colleagues (2025), Google DeepMind, arXiv:2507.22291, Figure 1D–E.<sup><a href="#s1">1</a></sup></p>
+
+      <div class="method-grid">
+        <div>
+          <h3>From embeddings to survival</h3>
+          <p>We joined the 2017 AlphaEarth layer<sup><a href="#s2">2</a></sup> to 382 survival exams at 135 planting units from the Forest Service Activity Tracking System.<sup><a href="#s5">5</a></sup> Within each training fold we reduced the 64 dimensions to 16 principal components, then fit ridge logistic regression with species and time since planting. XGBoost served as a robustness check.</p>
+        </div>
+        <div>
+          <h3>Tested on places it never saw</h3>
+          <p>Every score comes from 2&nbsp;km spatial blocks held out of training (10 folds × 5 repeats), with 1,000 site bootstraps for confidence intervals. Maps leave out cells whose embeddings are farther from the training sites than the 95th-percentile distance threshold.<sup><a href="#s4">4</a></sup></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="band" id="results">
+    <div class="wrap">
+      <h2>AlphaEarth ranked seedling survival better than terrain</h2>
+      <p class="lede">Every model includes species and time since planting; the baseline uses only those. The gain over terrain was 0.098 AUC (95% confidence interval 0.048–0.147).</p>
+
+      <div class="results-grid">
+        <figure class="skill-fig rv">
+          <figcaption>
+            <h3>How well did each model predict?</h3>
+            <p>Held-out AUC with 95% confidence intervals, ridge models.</p>
+          </figcaption>
+          <div class="skill" role="list">
+            <div class="skill-row win" role="listitem" style="--v:.678;--lo:.630;--hi:.720"><span class="sk-label">AlphaEarth</span><span class="sk-track"><span class="ci"></span><span class="pt"></span></span><span class="sk-val">0.678</span></div>
+            <div class="skill-row win2" role="listitem" style="--v:.667;--lo:.620;--hi:.709"><span class="sk-label">AlphaEarth + terrain</span><span class="sk-track"><span class="ci"></span><span class="pt"></span></span><span class="sk-val">0.667</span></div>
+            <div class="skill-row" role="listitem" style="--v:.580;--lo:.537;--hi:.619"><span class="sk-label">Terrain</span><span class="sk-track"><span class="ci"></span><span class="pt"></span></span><span class="sk-val">0.580</span></div>
+            <div class="skill-row" role="listitem" style="--v:.570;--lo:.533;--hi:.604"><span class="sk-label">Baseline</span><span class="sk-track"><span class="ci"></span><span class="pt"></span></span><span class="sk-val">0.570</span></div>
+          </div>
+          <div class="sk-axis"><span style="--x:.50">0.50</span><span style="--x:.60">0.60</span><span style="--x:.70">0.70</span></div>
+          <p class="fine">Highest all-species AUC of eight tested configurations. It explained 13.4% of held-out deviance (95% confidence interval 2.6–22.6%).</p>
+        </figure>
+
+        <figure class="imp-fig rv">
+          <figcaption>
+            <h3>What the model relied on</h3>
+            <p>Drop in held-out AUC after shuffling each input group, boosted trees with AlphaEarth and terrain.</p>
+          </figcaption>
+          <div class="imp" role="list">
+            <div class="imp-row win" role="listitem" style="--d:.051"><span>AlphaEarth embeddings</span><span class="imp-track"><span class="imp-bar"></span></span><b>+0.051</b></div>
+            <div class="imp-row" role="listitem" style="--d:.039"><span>Species</span><span class="imp-track"><span class="imp-bar"></span></span><b>+0.039</b></div>
+            <div class="imp-row" role="listitem" style="--d:.024"><span>Time since planting</span><span class="imp-track"><span class="imp-bar"></span></span><b>+0.024</b></div>
+            <div class="imp-row neg" role="listitem" style="--d:-.014"><span>Terrain</span><span class="imp-track"><span class="imp-bar"></span></span><b>−0.014</b></div>
+          </div>
+          <div class="tess">
+            <h4>Compared with another embedding model</h4>
+            <p>Embedding-only AUC: <b class="accent-ink">AlphaEarth 0.652</b> vs TESSERA 0.644.<sup><a href="#s3">3</a></sup> TESSERA used a larger, year-matched set of sites.</p>
+          </div>
+        </figure>
+      </div>
+
+      <div class="lower-grid">
+        <div class="sites-fig rv">
+          <h3>Where conifer seedlings were planted</h3>
+          <p class="muted">135 sites · 626,835 seedlings · Fiscal years 2017–2025. Dot color marks the species most over-represented at each site.</p>
+          <div class="sites-map" id="sites-map">
+            <img src="assets/img/map-terrain.webp" alt="Terrain of the Rim Fire with the fire outline." width="1600" height="1181">
+            <svg id="sites-svg" viewBox="0 0 1000 738" preserveAspectRatio="none" role="img" aria-label="Map of 135 planting sites colored by their most over-represented species: 57 ponderosa pine, 33 Douglas-fir, 24 sugar pine and 21 incense cedar."></svg>
+            <div class="tip" id="site-tip" hidden></div>
+          </div>
+          <ul class="sp-key">
+            <li><i style="background:#FBBC04"></i>Ponderosa pine · 57</li>
+            <li><i style="background:#34A853"></i>Douglas-fir · 33</li>
+            <li><i style="background:#4285F4"></i>Sugar pine · 24</li>
+            <li><i style="background:#EA4335"></i>Incense cedar · 21</li>
+          </ul>
+        </div>
+
+        <div class="robust-fig rv">
+          <h3>Robustness across exam subsets</h3>
+          <p class="muted">Held-out seedling survival AUC, boosted-tree models.</p>
+          <table class="robust">
+            <thead><tr><th scope="col">Exam subset</th><th scope="col" class="num accent-ink">AlphaEarth + terrain</th><th scope="col" class="num">Terrain</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">All exams (prespecified)</th><td class="num">0.620</td><td class="num">0.519</td></tr>
+              <tr><th scope="row">Embeddings predate planting</th><td class="num">0.655</td><td class="num">0.513</td></tr>
+              <tr><th scope="row">Latest exam per unit and species</th><td class="num">0.631</td><td class="num">0.545</td></tr>
+              <tr><th scope="row">3+ years since planting</th><td class="num">0.630</td><td class="num">0.592</td></tr>
+              <tr><th scope="row">Year-1 exams only</th><td class="num">0.533</td><td class="num">0.443</td></tr>
+            </tbody>
+          </table>
+          <p class="pathway">The gain held when the embeddings came from before the seedlings went in the ground.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USES -->
+  <section class="band" id="uses">
+    <div class="wrap">
+      <h2>What this could mean for reforestation</h2>
+      <dl class="uses">
+        <div><dt>Choose species site by site</dt><dd>Rank where sugar pine, Douglas-fir, ponderosa pine and incense cedar are each most likely to survive before crews plant.</dd></div>
+        <div><dt>Plan for losses</dt><dd>Flag places where predicted survival is low, to budget for interplanting or site preparation.</dd></div>
+        <div><dt>Scale without new field data</dt><dd>AlphaEarth embeddings are global and annual, so the same approach can be tested on any burned forest with planting records.</dd></div>
+        <div><dt>Know where not to trust it</dt><dd>An applicability mask marks places unlike the training sites, so managers know where a prediction is out of range.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- POSTER -->
+  <section class="band" id="poster">
+    <div class="wrap poster-wrap">
+      <a class="poster-thumb" href="poster/AGU26-GC23I-0795-AlphaEarth-poster.pdf" target="_blank" rel="noopener"><img src="assets/img/poster-preview.webp" alt="The AGU26 poster GC23I-0795." width="1400" height="1400" loading="lazy"></a>
+      <div class="poster-card">
+        <p class="kicker">AGU26 poster</p>
+        <h2>GC23I-0795</h2>
+        <dl class="when">
+          <div><dt>When</dt><dd>Tuesday, 8 December 2026, 14:15–17:45 Pacific time</dd></div>
+          <div><dt>Where</dt><dd>Moscone South, Halls ABC · Board 0795, San Francisco</dd></div>
+        </dl>
+        <p><a class="button" href="poster/AGU26-GC23I-0795-AlphaEarth-poster.pdf" target="_blank" rel="noopener">Download the poster (PDF, 10 MB)</a></p>
+        <p class="fine">Come by the board, or get in touch below to talk about AlphaEarth, reforestation and post-fire recovery.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="band" id="team">
+    <div class="wrap">
+      <h2>Team</h2>
+      <ul class="team">
+        <li class="member" data-id="roberge">
+          <div class="avatar"><img src="assets/img/team/roberge.jpg" alt="" loading="lazy"></div>
+          <p class="member-role">Lead author</p>
+          <h3>Philippe Roberge</h3>
+          <p class="member-title">PhD student, Department of Earth System Science, Stanford University; TomKat Center Graduate Fellow for Translational Research.</p>
+          <ul class="member-links"><li><a href="https://profiles.stanford.edu/philippe-roberge" target="_blank" rel="noopener">Stanford profile</a></li><li><a href="https://www.linkedin.com/in/philippe-roberge/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/PhilRoberge" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.philroberge.com" target="_blank" rel="noopener">Website</a></li><li><a class="mail" data-user="roberge" data-domain="stanford.edu" href="#team">Email</a></li></ul>
+        </li>
+        <li class="member" data-id="jackson">
+          <div class="avatar"><img src="assets/img/team/jackson.jpg" alt="" loading="lazy"></div>
+          <p class="member-role">Principal investigator</p>
+          <h3>Rob Jackson</h3>
+          <p class="member-title">Michelle and Kevin Douglas Provostial Professor, Stanford University; Senior Fellow, Stanford Woods Institute for the Environment and Precourt Institute for Energy.</p>
+          <ul class="member-links"><li><a href="https://profiles.stanford.edu/jackson" target="_blank" rel="noopener">Stanford profile</a></li><li><a href="https://jacksonlab.stanford.edu" target="_blank" rel="noopener">Jackson Lab</a></li><li><a class="mail" data-user="rob.jackson" data-domain="stanford.edu" href="#team">Email</a></li></ul>
+        </li>
+      </ul>
+      <p class="fine">Field records courtesy of the USDA Forest Service, Groveland Ranger District, Stanislaus National Forest.</p>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="band sources" id="sources">
+    <div class="wrap">
+      <h2>Sources and credits</h2>
+      <ol>
+        <li id="s1">Brown, C. F. et al. (2025). AlphaEarth Foundations: an embedding field model for accurate and efficient global mapping from sparse label data. arXiv:2507.22291.</li>
+        <li id="s2">Google Earth Engine. <a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL" target="_blank" rel="noopener">Satellite Embedding V1 Annual</a>, produced by Google and Google DeepMind.</li>
+        <li id="s3">Feng, Z. et al. (2025). TESSERA: temporal embeddings of surface spectra for Earth representation and analysis. arXiv:2506.20380.</li>
+        <li id="s4">Meyer, H. &amp; Pebesma, E. (2021). Predicting into unknown space? <i>Methods in Ecology and Evolution</i> 12, 1620–1633.</li>
+        <li id="s5">USDA Forest Service Activity Tracking System (FACTS), Groveland Ranger District planting and survival records.</li>
+        <li id="s6">Hillshade: United States Geological Survey 3D Elevation Program.</li>
+      </ol>
+      <p class="fine">Predictions are available as a <a href="data/predictions_200m.csv" target="_blank" rel="noopener">200 m grid CSV</a> (UTM zone 10N; <code>inside</code> marks cells within model applicability), with <a href="data/planting_units.csv" target="_blank" rel="noopener">planting-site seedling counts</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>A research project in the Department of Earth System Science, Stanford University. AlphaEarth Foundations is a model by Google DeepMind; this project is independent of Google.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site-config.js?v=1"></script>
+<script src="assets/js/main.js?v=1"></script>
+</body>
+</html>

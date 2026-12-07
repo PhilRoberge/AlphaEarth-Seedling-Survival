@@ -123,7 +123,7 @@
     document.querySelectorAll(".sp-bar").forEach(function (bar) { bar.querySelector(".f").style.setProperty("--p", 0); bar.querySelector(".v").textContent = "–"; bar.classList.remove("best"); });
   }
   swipe.addEventListener("pointermove", readCell);
-  swipe.addEventListener("pointerleave", function () { box.hidden = true; tip.hidden = true; });
+  swipe.addEventListener("pointerleave", function () { clearCell(); });
 
   /* ---------- Planting sites ---------- */
   var svg = document.getElementById("sites-svg"), siteTip = document.getElementById("site-tip");

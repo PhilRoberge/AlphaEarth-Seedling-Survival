@@ -11,9 +11,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=1">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
 
@@ -23,6 +23,7 @@
     <nav aria-label="Sections">
       <a href="#maps">Maps</a>
       <a href="#problem">The problem</a>
+      <a href="#google">AlphaEarth</a>
       <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#poster">AGU poster</a>
@@ -36,6 +37,10 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
+      <figure class="hero-banner">
+        <img src="assets/img/gdm-collage.webp" alt="A collage of twenty AlphaEarth Foundations embedding fields from around the world, each shown in false color: farm fields, center-pivot irrigation, deserts, rivers, coastlines and mountains." width="1800" height="1013">
+        <figcaption class="img-credit"><span class="hide-sm">AlphaEarth Foundations embedding fields · </span>Image: Google DeepMind</figcaption>
+      </figure>
       <div class="hero-head">
         <div class="hero-title">
           <p class="kicker">AGU26 poster GC23I-0795 · Tuesday 8 December</p>
@@ -141,11 +146,46 @@
     </div>
   </section>
 
+  <!-- GOOGLE: what AlphaEarth Foundations is -->
+  <section class="band" id="google">
+    <div class="wrap">
+      <p class="kicker">From Google DeepMind and Google Earth Engine</p>
+      <h2>What AlphaEarth Foundations is</h2>
+      <div class="g-intro">
+        <div>
+          <p class="lede">AlphaEarth Foundations is an AI model that works like a virtual satellite. It combines many kinds of Earth observation into one compact summary for every 10&nbsp;m square of land, every year since 2017.<sup><a href="#s1">1</a></sup></p>
+          <ul class="g-points">
+            <li><span><b>Many sources, one summary.</b> Optical and radar imagery, lidar, elevation, climate and other data are encoded together.</span></li>
+            <li><span><b>Sees through clouds.</b> The model fills gaps between irregular, cloudy satellite passes to give a continuous view through time.</span></li>
+            <li><span><b>64 numbers per pixel.</b> Each 10&nbsp;m square becomes a 64-dimensional embedding; similar places get similar numbers.</span></li>
+            <li><span><b>Free in Earth Engine.</b> Google released the annual layers as the Satellite Embedding dataset.<sup><a href="#s2">2</a></sup></span></li>
+          </ul>
+        </div>
+        <figure class="g-card white">
+          <img src="assets/img/gdm-how.webp" alt="Animated diagram: a timeline of multi-source satellite observations, many of them cloudy, flows into AlphaEarth Foundations, which produces an annual embedding that encodes weather, optical imagery and lidar." width="1000" height="562" loading="lazy">
+          <figcaption><b>How AlphaEarth Foundations works.</b> Irregular, cloudy observations become one annual embedding that can explain many measurements. Animation: Google DeepMind.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="g-card white g-field">
+        <img src="assets/img/gdm-field.webp" alt="Infographic: a global embedding field on a globe, the embedding axes for one location shown as a false-color image and a stack of 64 layers A00 to A63, and the resulting embedding vector A as a point on a 64-dimensional sphere." width="1232" height="541" loading="lazy">
+        <figcaption><b>From a global embedding field to a single embedding.</b> Each embedding has 64 components, which map to coordinates on a 64-dimensional sphere. Diagram: Google DeepMind.</figcaption>
+      </figure>
+
+      <div class="g-views">
+        <figure class="g-card"><img src="assets/img/gdm-ecuador.webp" alt="Embedding field over Ecuador in false color, showing agricultural plots and a river." width="1600" height="600" loading="lazy"><figcaption><b>Ecuador.</b> Agricultural plots detailed through persistent cloud cover.</figcaption></figure>
+        <figure class="g-card"><img src="assets/img/gdm-view2.webp" alt="Embedding field over Antarctica in blue false color, showing glaciers and exposed ridges." width="1440" height="540" loading="lazy"><figcaption><b>Antarctica.</b> A complex surface that is hard to image, mapped in clear detail.</figcaption></figure>
+        <figure class="g-card"><img src="assets/img/gdm-view3.webp" alt="Embedding field over Canadian farmland in pink and purple false color, showing a patchwork of fields along a river." width="1440" height="540" loading="lazy"><figcaption><b>Canada.</b> Differences in farmland use that are invisible to the naked eye.</figcaption></figure>
+      </div>
+      <p class="g-cap">Images: Google DeepMind, from the AlphaEarth Foundations launch (30 July 2025). Each view assigns red, green and blue to three of the 64 embedding dimensions.<sup><a href="#s7">7</a></sup></p>
+    </div>
+  </section>
+
   <!-- HOW -->
   <section class="band dark" id="how">
     <div class="wrap">
       <h2>How AlphaEarth sees the Rim Fire</h2>
-      <p class="lede">AlphaEarth Foundations, from Google DeepMind and Google Earth Engine, compresses a year of satellite observations into 64 numbers for every 10&nbsp;m pixel on land. We used those numbers as inputs for planted seedling survival.</p>
+      <p class="lede">The same idea, applied to the 2013 Rim Fire. We used the 2017 embeddings as inputs for planted seedling survival.</p>
       <ol class="pipeline">
         <li>
           <div class="pipe-img"><img src="assets/img/globe.webp" alt="Outline globe with the Rim Fire marked in California." width="800" height="800"></div>
@@ -324,6 +364,7 @@
         <li id="s4">Meyer, H. &amp; Pebesma, E. (2021). Predicting into unknown space? <i>Methods in Ecology and Evolution</i> 12, 1620–1633.</li>
         <li id="s5">USDA Forest Service Activity Tracking System (FACTS), Groveland Ranger District planting and survival records.</li>
         <li id="s6">Hillshade: United States Geological Survey 3D Elevation Program.</li>
+        <li id="s7">Google DeepMind (2025). <a href="https://deepmind.google/discover/blog/alphaearth-foundations-helps-map-our-planet-in-unprecedented-detail/" target="_blank" rel="noopener">AlphaEarth Foundations helps map our planet in unprecedented detail</a>. Source of the collage, animation, embedding-field diagram and regional views on this page, © Google DeepMind.</li>
       </ol>
       <p class="fine">Predictions are available as a <a href="data/predictions_200m.csv" target="_blank" rel="noopener">200 m grid CSV</a> (UTM zone 10N; <code>inside</code> marks cells within model applicability), with <a href="data/planting_units.csv" target="_blank" rel="noopener">planting-site seedling counts</a>.</p>
     </div>
@@ -332,7 +373,7 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <p>A research project in the Department of Earth System Science, Stanford University. AlphaEarth Foundations is a model by Google DeepMind; this project is independent of Google.</p>
+    <p>A research project in the Department of Earth System Science, Stanford University. AlphaEarth Foundations and the Satellite Embedding dataset are by Google DeepMind and Google Earth Engine; images credited to Google DeepMind are © Google DeepMind and used with attribution. This project is independent of Google.</p>
   </div>
 </footer>
 

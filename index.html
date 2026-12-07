@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
 
@@ -22,9 +22,9 @@
     <a class="wordmark" href="#top" aria-label="Back to top">Rim Fire <span>Seedlings</span></a>
     <nav aria-label="Sections">
       <a href="#maps">Maps</a>
+      <a href="#how">How it works</a>
       <a href="#problem">The problem</a>
       <a href="#google">AlphaEarth</a>
-      <a href="#how">How it works</a>
       <a href="#results">Results</a>
       <a href="#poster">AGU poster</a>
       <a href="#team">Team</a>
@@ -129,6 +129,48 @@
     </div>
   </section>
 
+  <!-- HOW -->
+  <section class="band dark" id="how">
+    <div class="wrap">
+      <h2>How AlphaEarth sees the Rim Fire</h2>
+      <p class="lede">AlphaEarth Foundations, from Google DeepMind and Google Earth Engine, turns a year of satellite observations into 64 numbers for every 10&nbsp;m of land. Here is the 2013 Rim Fire through its eyes; we used the 2017 embeddings as inputs for planted seedling survival.</p>
+      <ol class="pipeline">
+        <li>
+          <div class="pipe-img"><img src="assets/img/globe.webp" alt="Outline globe with the Rim Fire marked in California." width="800" height="800"></div>
+          <h3>One place on Earth</h3>
+          <p>The 2013 Rim Fire, California.</p>
+        </li>
+        <li>
+          <div class="pipe-img"><img src="assets/img/map-PCA.webp" alt="The Rim Fire embedding field in false color." width="1600" height="1181" class="pipe-map"></div>
+          <h3>The embedding field, 2017</h3>
+          <p>Principal components 1–3 of the 64 dimensions, shown as red, green and blue. They explain 54% of the variance.</p>
+        </li>
+        <li>
+          <div class="pipe-img"><img src="assets/img/stack.webp" alt="A stack of 64 colored layers, one per embedding dimension." width="460" height="1221" class="pipe-stack"></div>
+          <h3>64 numbers per pixel</h3>
+          <p>Every 10&nbsp;m pixel carries 64 dimensions of information, bands A00–A63.</p>
+        </li>
+        <li>
+          <div class="pipe-img"><img src="assets/img/sphere.webp" alt="A point on a unit sphere representing one 64-dimensional embedding vector." width="760" height="736"></div>
+          <h3>One point on a 64-D sphere</h3>
+          <p>The 64 numbers form one unit vector; similar places sit close together.</p>
+        </li>
+      </ol>
+      <p class="credit">Steps 3–4 adapted from Brown and colleagues (2025), Google DeepMind, arXiv:2507.22291, Figure 1D–E.<sup><a href="#s1">1</a></sup></p>
+
+      <div class="method-grid">
+        <div>
+          <h3>From embeddings to survival</h3>
+          <p>We joined the 2017 AlphaEarth layer<sup><a href="#s2">2</a></sup> to 382 survival exams at 135 planting units from the Forest Service Activity Tracking System.<sup><a href="#s5">5</a></sup> Within each training fold we reduced the 64 dimensions to 16 principal components, then fit ridge logistic regression with species and time since planting. XGBoost served as a robustness check.</p>
+        </div>
+        <div>
+          <h3>Tested on places it never saw</h3>
+          <p>Every score comes from 2&nbsp;km spatial blocks held out of training (10 folds × 5 repeats), with 1,000 site bootstraps for confidence intervals. Maps leave out cells whose embeddings are farther from the training sites than the 95th-percentile distance threshold.<sup><a href="#s4">4</a></sup></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PROBLEM -->
   <section class="band" id="problem">
     <div class="wrap">
@@ -178,48 +220,6 @@
         <figure class="g-card"><img src="assets/img/gdm-view3.webp" alt="Embedding field over Canadian farmland in pink and purple false color, showing a patchwork of fields along a river." width="1440" height="540" loading="lazy"><figcaption><b>Canada.</b> Differences in farmland use that are invisible to the naked eye.</figcaption></figure>
       </div>
       <p class="g-cap">Images: Google DeepMind, from the AlphaEarth Foundations launch (30 July 2025). Each view assigns red, green and blue to three of the 64 embedding dimensions.<sup><a href="#s7">7</a></sup></p>
-    </div>
-  </section>
-
-  <!-- HOW -->
-  <section class="band dark" id="how">
-    <div class="wrap">
-      <h2>How AlphaEarth sees the Rim Fire</h2>
-      <p class="lede">The same idea, applied to the 2013 Rim Fire. We used the 2017 embeddings as inputs for planted seedling survival.</p>
-      <ol class="pipeline">
-        <li>
-          <div class="pipe-img"><img src="assets/img/globe.webp" alt="Outline globe with the Rim Fire marked in California." width="800" height="800"></div>
-          <h3>One place on Earth</h3>
-          <p>The 2013 Rim Fire, California.</p>
-        </li>
-        <li>
-          <div class="pipe-img"><img src="assets/img/map-PCA.webp" alt="The Rim Fire embedding field in false color." width="1600" height="1181" class="pipe-map"></div>
-          <h3>The embedding field, 2017</h3>
-          <p>Principal components 1–3 of the 64 dimensions, shown as red, green and blue. They explain 54% of the variance.</p>
-        </li>
-        <li>
-          <div class="pipe-img"><img src="assets/img/stack.webp" alt="A stack of 64 colored layers, one per embedding dimension." width="460" height="1221" class="pipe-stack"></div>
-          <h3>64 numbers per pixel</h3>
-          <p>Every 10&nbsp;m pixel carries 64 dimensions of information, bands A00–A63.</p>
-        </li>
-        <li>
-          <div class="pipe-img"><img src="assets/img/sphere.webp" alt="A point on a unit sphere representing one 64-dimensional embedding vector." width="760" height="736"></div>
-          <h3>One point on a 64-D sphere</h3>
-          <p>The 64 numbers form one unit vector; similar places sit close together.</p>
-        </li>
-      </ol>
-      <p class="credit">Steps 3–4 adapted from Brown and colleagues (2025), Google DeepMind, arXiv:2507.22291, Figure 1D–E.<sup><a href="#s1">1</a></sup></p>
-
-      <div class="method-grid">
-        <div>
-          <h3>From embeddings to survival</h3>
-          <p>We joined the 2017 AlphaEarth layer<sup><a href="#s2">2</a></sup> to 382 survival exams at 135 planting units from the Forest Service Activity Tracking System.<sup><a href="#s5">5</a></sup> Within each training fold we reduced the 64 dimensions to 16 principal components, then fit ridge logistic regression with species and time since planting. XGBoost served as a robustness check.</p>
-        </div>
-        <div>
-          <h3>Tested on places it never saw</h3>
-          <p>Every score comes from 2&nbsp;km spatial blocks held out of training (10 folds × 5 repeats), with 1,000 site bootstraps for confidence intervals. Maps leave out cells whose embeddings are farther from the training sites than the 95th-percentile distance threshold.<sup><a href="#s4">4</a></sup></p>
-        </div>
-      </div>
     </div>
   </section>
 

@@ -139,9 +139,9 @@ p { margin: 0 0 1em; }
 
 /* Bands */
 .band { padding: 88px 0; }
-#problem { background: var(--paper-2); }
+#problem { background: #fff; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin: 8px 0 40px; }
-.stats p { margin: 0; font-size: 0.98rem; line-height: 1.4; color: var(--muted); background: #fff; border-radius: var(--radius); padding: 22px; }
+.stats p { margin: 0; font-size: 0.98rem; line-height: 1.4; color: var(--muted); background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 22px; }
 .stats p:nth-child(1) { border-top: 4px solid var(--g-blue); } .stats p:nth-child(2) { border-top: 4px solid var(--g-red); } .stats p:nth-child(3) { border-top: 4px solid var(--g-yellow); } .stats p:nth-child(4) { border-top: 4px solid var(--g-green); }
 .stats strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 2rem; line-height: 1.1; color: var(--ink); margin-bottom: 6px; }
 
@@ -309,7 +309,8 @@ figcaption p { color: var(--muted); margin: 4px 0 18px; font-size: 0.95rem; }
 #team .member { background: #fff; border-radius: var(--radius); padding: 24px; }
 
 /* Google's AlphaEarth visuals */
-#google { background: #fff; }
+#google { background: var(--paper-2); }
+#google .g-card { background: #fff; }
 .g-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: center; margin-top: 12px; }
 .g-card { margin: 0; background: var(--paper-2); border-radius: var(--radius); overflow: hidden; }
 .g-card img { width: 100%; }
